@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-endpoint-care
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.endpointcarehygiene.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-endpoint-care")
+  (:iri-base "https://itonami.cloud/ns/endpoint-care-hygiene#")
+
+  (class :endpoint-care-hygiene/HygieneScanReport
+    (:extends [:kotoba/Resource])
+    (:implements [:endpoint-care-hygiene/DomainGovernedArtifact])
+    (:primary-key :endpoint-care-hygiene/reportId)
+    (:required [:endpoint-care-hygiene/reportId :endpoint-care-hygiene/generatedAt :endpoint-care-hygiene/diskUsedPercent :endpoint-care-hygiene/malwareStatus :endpoint-care-hygiene/processCount :endpoint-care-hygiene/networkConnCount :endpoint-care-hygiene/htmlReportPath :endpoint-care-hygiene/endpointId :endpoint-care-hygiene/entryId])
+    (:invariant "A HygieneScanReport must always be associated with exactly one FleetEndpoint and must contain a non-null generatedAt timestamp.")
+    (:meaning "Invariant"))
+
+  (class :endpoint-care-hygiene/DiskCleanupTask
+    (:extends [:kotoba/Resource])
+    (:implements [:endpoint-care-hygiene/DomainGovernedArtifact])
+    (:primary-key :endpoint-care-hygiene/taskId)
+    (:required [:endpoint-care-hygiene/taskId :endpoint-care-hygiene/targetRoot :endpoint-care-hygiene/isDryRun :endpoint-care-hygiene/filesRemoved :endpoint-care-hygiene/bytesFreed :endpoint-care-hygiene/executedAt :endpoint-care-hygiene/reportId])
+    (:invariant "A DiskCleanupTask with isDryRun=false must have filesRemoved >= 0 and bytesFreed >= 0; protected paths (Documents, Downloads, Desktop, .Tras")
+    (:meaning "Invariant"))
+
+  (class :endpoint-care-hygiene/MalwareDenylistEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:endpoint-care-hygiene/DomainGovernedArtifact])
+    (:primary-key :endpoint-care-hygiene/entryId)
+    (:required [:endpoint-care-hygiene/entryId :endpoint-care-hygiene/sha256Hash :endpoint-care-hygiene/threatName :endpoint-care-hygiene/isBundled :endpoint-care-hygiene/addedAt])
+    (:invariant "MalwareDenylistEntry.sha256Hash must be a 64-character hex string; when the bundled denylist is empty, malwareStatus in any report must be '")
+    (:meaning "Invariant"))
+
+  (class :endpoint-care-hygiene/SuspiciousProcess
+    (:extends [:kotoba/Resource])
+    (:implements [:endpoint-care-hygiene/DomainGovernedArtifact])
+    (:primary-key :endpoint-care-hygiene/processId)
+    (:required [:endpoint-care-hygiene/processId :endpoint-care-hygiene/processName :endpoint-care-hygiene/pid :endpoint-care-hygiene/executablePath :endpoint-care-hygiene/heuristicFlags :endpoint-care-hygiene/detectedAt :endpoint-care-hygiene/reportId])
+    (:invariant "A SuspiciousProcess must have at least one non-empty heuristicFlag; executablePath must be an absolute filesystem path.")
+    (:meaning "Invariant"))
+
+  (class :endpoint-care-hygiene/NetworkConnection
+    (:extends [:kotoba/Resource])
+    (:implements [:endpoint-care-hygiene/DomainGovernedArtifact])
+    (:primary-key :endpoint-care-hygiene/connId)
+    (:required [:endpoint-care-hygiene/connId :endpoint-care-hygiene/localPort :endpoint-care-hygiene/remoteAddress :endpoint-care-hygiene/remotePort :endpoint-care-hygiene/protocol :endpoint-care-hygiene/ownerPid :endpoint-care-hygiene/reportId])
+    (:invariant "A FleetEndpoint with isOnline=true must have a lastSeenAt timestamp within the last 5 minutes; osFamily must be one of darwin, linux, or win")
+    (:meaning "Invariant"))
+
+  (class :endpoint-care-hygiene/FleetEndpoint
+    (:extends [:kotoba/Resource])
+    (:implements [:endpoint-care-hygiene/DomainGovernedArtifact])
+    (:primary-key :endpoint-care-hygiene/endpointId)
+    (:required [:endpoint-care-hygiene/endpointId :endpoint-care-hygiene/hostname :endpoint-care-hygiene/osFamily :endpoint-care-hygiene/agentVersion :endpoint-care-hygiene/lastSeenAt :endpoint-care-hygiene/isOnline])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A managed endpoint machine in the enterprise fleet that runs the endpoint-care agent."))
+
+  (relation :endpoint-care-hygiene/scanReportForEndpoint
+    (:from :endpoint-care-hygiene/FleetEndpoint)
+    (:to :endpoint-care-hygiene/HygieneScanReport)
+    (:foreign-key :endpoint-care-hygiene/endpointId))
+
+  (relation :endpoint-care-hygiene/cleanupTaskInReport
+    (:from :endpoint-care-hygiene/HygieneScanReport)
+    (:to :endpoint-care-hygiene/DiskCleanupTask)
+    (:foreign-key :endpoint-care-hygiene/reportId))
+
+  (relation :endpoint-care-hygiene/suspiciousProcessInReport
+    (:from :endpoint-care-hygiene/HygieneScanReport)
+    (:to :endpoint-care-hygiene/SuspiciousProcess)
+    (:foreign-key :endpoint-care-hygiene/reportId))
+
+  (relation :endpoint-care-hygiene/networkConnInReport
+    (:from :endpoint-care-hygiene/HygieneScanReport)
+    (:to :endpoint-care-hygiene/NetworkConnection)
+    (:foreign-key :endpoint-care-hygiene/reportId))
+
+  (relation :endpoint-care-hygiene/malwareEntryMatchedInScan
+    (:from :endpoint-care-hygiene/MalwareDenylistEntry)
+    (:to :endpoint-care-hygiene/HygieneScanReport)
+    (:foreign-key :endpoint-care-hygiene/entryId))
+
+  (action :endpoint-care-hygiene/run-hygiene-scan
+    (:target :endpoint-care-hygiene/HygieneScanReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger a one-shot scan of disk, processes, network, and malware status, producing a new scan report."))
+
+  (action :endpoint-care-hygiene/execute-disk-cleanup
+    (:target :endpoint-care-hygiene/DiskCleanupTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a whitelist-only cleanup task against a target root, defaulting to dry-run mode."))
+
+  (action :endpoint-care-hygiene/flag-suspicious-process
+    (:target :endpoint-care-hygiene/SuspiciousProcess)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a process as suspicious based on heuristic flags such as temp-path execution or miner tokens."))
+
+  (action :endpoint-care-hygiene/register-fleet-endpoint
+    (:target :endpoint-care-hygiene/FleetEndpoint)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new endpoint machine into the managed fleet with its OS family and agent version."))
+
+  (action :endpoint-care-hygiene/update-denylist-entry
+    (:target :endpoint-care-hygiene/MalwareDenylistEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Add or update a SHA-256 hash entry in the malware denylist with threat classification."))
+
+)
