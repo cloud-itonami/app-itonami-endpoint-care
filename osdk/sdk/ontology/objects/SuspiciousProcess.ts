@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { HygieneScanReport } from './HygieneScanReport.js';
+import type { NetworkConnection } from './NetworkConnection.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +18,33 @@ import type {
 
 export namespace SuspiciousProcess {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'detectedAt'
     | 'egressPermitted'
-    | 'executablePath'
+    | 'entityId'
     | 'executionMode'
+    | 'flaggedAt'
     | 'governanceStatus'
-    | 'heuristicFlags'
+    | 'heuristicScore'
+    | 'ontologyVerificationState'
     | 'pid'
-    | 'processId'
     | 'processName'
-    | 'reportId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceReport: $SingleLinkAccessor<HygieneScanReport>;
+    readonly networkConnections: NetworkConnection.ObjectSet;
+    readonly scanReport: $SingleLinkAccessor<HygieneScanReport>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,21 +54,15 @@ export namespace SuspiciousProcess {
     /**
      *   property status: active
      *
-     *   display name: 'DetectedAt'
-     */
-    readonly detectedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ExecutablePath'
+     *   display name: 'EntityId'
      */
-    readonly executablePath: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,15 +72,27 @@ export namespace SuspiciousProcess {
     /**
      *   property status: active
      *
+     *   display name: 'FlaggedAt'
+     */
+    readonly flaggedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HeuristicFlags'
+     *   display name: 'HeuristicScore'
      */
-    readonly heuristicFlags: $PropType['string'] | undefined;
+    readonly heuristicScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +102,15 @@ export namespace SuspiciousProcess {
     /**
      *   property status: active
      *
-     *   display name: 'ProcessId'
-     */
-    readonly processId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ProcessName'
      */
     readonly processName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reportId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +144,16 @@ export interface SuspiciousProcess extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SuspiciousProcess';
-  primaryKeyApiName: 'processId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SuspiciousProcess.ObjectSet;
     props: SuspiciousProcess.Props;
     linksType: SuspiciousProcess.Links;
     strictProps: SuspiciousProcess.StrictProps;
-    requiredProps: 'processId';
+    requiredProps: 'entityId';
     apiName: 'SuspiciousProcess';
-    description: 'A running process flagged by v0 heuristics such as temp-path execution or miner tokens.';
+    description: 'A running process flagged by heuristic analysis as potentially malicious or anomalous.';
     displayName: 'Suspicious Process';
     icon: {
       type: 'blueprint';
@@ -153,18 +162,25 @@ export interface SuspiciousProcess extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceReport: $ObjectMetadata.Link<HygieneScanReport, false>;
+      networkConnections: $ObjectMetadata.Link<NetworkConnection, true>;
+      scanReport: $ObjectMetadata.Link<HygieneScanReport, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'processId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,21 +190,15 @@ export interface SuspiciousProcess extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DetectedAt'
-       */
-      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExecutablePath'
+       *   display name: 'EntityId'
        */
-      executablePath: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,15 +208,27 @@ export interface SuspiciousProcess extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FlaggedAt'
+       */
+      flaggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HeuristicFlags'
+       *   display name: 'HeuristicScore'
        */
-      heuristicFlags: $PropertyDef<'string', 'nullable', 'single'>;
+      heuristicScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +238,15 @@ export interface SuspiciousProcess extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProcessId'
-       */
-      processId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ProcessName'
        */
       processName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportId'
+       *   display name: 'RepositoryAnchorId'
        */
-      reportId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +262,7 @@ export interface SuspiciousProcess extends $ObjectTypeDefinition {
     };
     rid: 'ri.SuspiciousProcess';
     status: 'ACTIVE';
-    titleProperty: 'processId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +272,7 @@ export const SuspiciousProcess = {
   type: 'object',
   apiName: 'SuspiciousProcess',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'processId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SuspiciousProcess',

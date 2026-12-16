@@ -2,10 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FleetEndpoint } from './FleetEndpoint.js';
-import type { DiskCleanupTask } from './DiskCleanupTask.js';
 import type { SuspiciousProcess } from './SuspiciousProcess.js';
 import type { NetworkConnection } from './NetworkConnection.js';
-import type { MalwareDenylistEntry } from './MalwareDenylistEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,31 +19,36 @@ import type {
 
 export namespace HygieneScanReport {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'diskUsedPercent'
     | 'egressPermitted'
-    | 'endpointId'
-    | 'entryId'
+    | 'entityId'
     | 'executionMode'
-    | 'generatedAt'
     | 'governanceStatus'
     | 'htmlReportPath'
     | 'malwareStatus'
     | 'networkConnCount'
+    | 'ontologyVerificationState'
     | 'processCount'
-    | 'reportId'
+    | 'repositoryAnchorId'
+    | 'scanTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cleanupTasks: DiskCleanupTask.ObjectSet;
     readonly endpoint: $SingleLinkAccessor<FleetEndpoint>;
-    readonly matchedEntry: $SingleLinkAccessor<MalwareDenylistEntry>;
     readonly networkConnections: NetworkConnection.ObjectSet;
     readonly suspiciousProcesses: SuspiciousProcess.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +70,15 @@ export namespace HygieneScanReport {
     /**
      *   property status: active
      *
-     *   display name: 'EndpointId'
+     *   display name: 'EntityId'
      */
-    readonly endpointId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntryId'
-     */
-    readonly entryId: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GeneratedAt'
-     */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -115,15 +106,27 @@ export namespace HygieneScanReport {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProcessCount'
      */
     readonly processCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reportId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScanTimestamp'
+     */
+    readonly scanTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -157,16 +160,16 @@ export interface HygieneScanReport extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'HygieneScanReport';
-  primaryKeyApiName: 'reportId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: HygieneScanReport.ObjectSet;
     props: HygieneScanReport.Props;
     linksType: HygieneScanReport.Links;
     strictProps: HygieneScanReport.StrictProps;
-    requiredProps: 'reportId';
+    requiredProps: 'entityId';
     apiName: 'HygieneScanReport';
-    description: 'A single JSON or HTML scan report produced by the endpoint-care scan command, covering disk, processes, network, and malware status.';
+    description: 'A point-in-time report capturing disk, process, network, and malware findings for an endpoint.';
     displayName: 'Hygiene Scan Report';
     icon: {
       type: 'blueprint';
@@ -175,22 +178,26 @@ export interface HygieneScanReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cleanupTasks: $ObjectMetadata.Link<DiskCleanupTask, true>;
       endpoint: $ObjectMetadata.Link<FleetEndpoint, false>;
-      matchedEntry: $ObjectMetadata.Link<MalwareDenylistEntry, false>;
       networkConnections: $ObjectMetadata.Link<NetworkConnection, true>;
       suspiciousProcesses: $ObjectMetadata.Link<SuspiciousProcess, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'reportId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,27 +219,15 @@ export interface HygieneScanReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EndpointId'
+       *   display name: 'EntityId'
        */
-      endpointId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntryId'
-       */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GeneratedAt'
-       */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,15 +255,27 @@ export interface HygieneScanReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProcessCount'
        */
       processCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportId'
+       *   display name: 'RepositoryAnchorId'
        */
-      reportId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScanTimestamp'
+       */
+      scanTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -284,7 +291,7 @@ export interface HygieneScanReport extends $ObjectTypeDefinition {
     };
     rid: 'ri.HygieneScanReport';
     status: 'ACTIVE';
-    titleProperty: 'reportId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -294,7 +301,7 @@ export const HygieneScanReport = {
   type: 'object',
   apiName: 'HygieneScanReport',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'reportId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.HygieneScanReport',

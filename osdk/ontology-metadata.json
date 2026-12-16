@@ -2,7 +2,7 @@
   "actionTypes": {
     "execute-disk-cleanup": {
       "apiName": "execute-disk-cleanup",
-      "description": "Initiate a whitelist-only cleanup task against a target root, defaulting to dry-run mode.",
+      "description": "Create and execute a whitelist-scoped disk cleanup task with dry-run or apply mode.",
       "displayName": "Execute Disk Cleanup",
       "operations": [
         {
@@ -17,6 +17,24 @@
           },
           "description": "",
           "displayName": "BytesFreed",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
           "required": false,
           "typeClasses": []
         },
@@ -29,6 +47,15 @@
           "required": true,
           "typeClasses": []
         },
+        "dryRun": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "DryRun",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
@@ -38,13 +65,13 @@
           "required": true,
           "typeClasses": []
         },
-        "executedAt": {
+        "entityId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ExecutedAt",
-          "required": false,
+          "displayName": "EntityId",
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -73,15 +100,6 @@
               }
             }
           }
-        },
-        "filesRemoved": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FilesRemoved",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -118,21 +136,21 @@
             }
           }
         },
-        "isDryRun": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsDryRun",
-          "required": true,
-          "typeClasses": []
-        },
-        "reportId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReportId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -142,15 +160,6 @@
           },
           "description": "",
           "displayName": "TargetRoot",
-          "required": true,
-          "typeClasses": []
-        },
-        "taskId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TaskId",
           "required": true,
           "typeClasses": []
         },
@@ -178,7 +187,7 @@
     },
     "flag-suspicious-process": {
       "apiName": "flag-suspicious-process",
-      "description": "Record a process as suspicious based on heuristic flags such as temp-path execution or miner tokens.",
+      "description": "Record a process flagged by heuristic analysis with confidence score and egress posture.",
       "displayName": "Flag Suspicious Process",
       "operations": [
         {
@@ -187,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -194,15 +212,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "detectedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DetectedAt",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -214,12 +223,12 @@
           "required": true,
           "typeClasses": []
         },
-        "executablePath": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ExecutablePath",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -249,6 +258,15 @@
               }
             }
           }
+        },
+        "flaggedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FlaggedAt",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -285,12 +303,21 @@
             }
           }
         },
-        "heuristicFlags": {
+        "heuristicScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "HeuristicScore",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HeuristicFlags",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -303,15 +330,6 @@
           "required": true,
           "typeClasses": []
         },
-        "processId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProcessId",
-          "required": true,
-          "typeClasses": []
-        },
         "processName": {
           "dataType": {
             "type": "string"
@@ -321,12 +339,12 @@
           "required": true,
           "typeClasses": []
         },
-        "reportId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReportId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -354,7 +372,7 @@
     },
     "register-fleet-endpoint": {
       "apiName": "register-fleet-endpoint",
-      "description": "Register a new endpoint machine into the managed fleet with its OS family and agent version.",
+      "description": "Enroll a new endpoint device into the managed fleet with OS family and agent version metadata.",
       "displayName": "Register Fleet Endpoint",
       "operations": [
         {
@@ -369,7 +387,16 @@
           },
           "description": "",
           "displayName": "AgentVersion",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -390,12 +417,21 @@
           "required": true,
           "typeClasses": []
         },
-        "endpointId": {
+        "enrolled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Enrolled",
+          "required": false,
+          "typeClasses": []
+        },
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EndpointId",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -470,21 +506,21 @@
           "required": true,
           "typeClasses": []
         },
-        "isOnline": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsOnline",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastSeenAt": {
+        "lastSeen": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastSeenAt",
+          "displayName": "LastSeen",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -495,6 +531,15 @@
           "description": "",
           "displayName": "OsFamily",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -521,7 +566,7 @@
     },
     "run-hygiene-scan": {
       "apiName": "run-hygiene-scan",
-      "description": "Trigger a one-shot scan of disk, processes, network, and malware status, producing a new scan report.",
+      "description": "Initiate a one-shot hygiene scan covering disk, processes, network connections, and malware checks for an endpoint.",
       "displayName": "Run Hygiene Scan",
       "operations": [
         {
@@ -530,6 +575,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -557,22 +611,13 @@
           "required": true,
           "typeClasses": []
         },
-        "endpointId": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EndpointId",
-          "required": false,
-          "typeClasses": []
-        },
-        "entryId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntryId",
-          "required": false,
+          "displayName": "EntityId",
+          "required": true,
           "typeClasses": []
         },
         "executionMode": {
@@ -601,15 +646,6 @@
               }
             }
           }
-        },
-        "generatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "GeneratedAt",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -661,7 +697,7 @@
           },
           "description": "",
           "displayName": "MalwareStatus",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "networkConnCount": {
@@ -673,21 +709,39 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "processCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
           "displayName": "ProcessCount",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "reportId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReportId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scanTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ScanTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -715,7 +769,7 @@
     },
     "update-denylist-entry": {
       "apiName": "update-denylist-entry",
-      "description": "Add or update a SHA-256 hash entry in the malware denylist with threat classification.",
+      "description": "Add, activate, or deactivate a malware denylist entry by SHA-256 hash.",
       "displayName": "Update Denylist Entry",
       "operations": [
         {
@@ -724,12 +778,21 @@
         }
       ],
       "parameters": {
-        "addedAt": {
+        "active": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "AddedAt",
+          "displayName": "Active",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -751,12 +814,12 @@
           "required": true,
           "typeClasses": []
         },
-        "entryId": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntryId",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -786,6 +849,15 @@
               }
             }
           }
+        },
+        "firstSeen": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FirstSeen",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -822,13 +894,22 @@
             }
           }
         },
-        "isBundled": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsBundled",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sha256Hash": {
@@ -840,12 +921,21 @@
           "required": true,
           "typeClasses": []
         },
-        "threatName": {
+        "source": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ThreatName",
+          "displayName": "Source",
+          "required": true,
+          "typeClasses": []
+        },
+        "threatFamily": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ThreatFamily",
           "required": true,
           "typeClasses": []
         },
@@ -874,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-endpoint-care under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DiskCleanupTask": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -993,12 +1075,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceReport",
+          "apiName": "endpoint",
           "cardinality": "ONE",
-          "displayName": "sourceReport",
-          "foreignKeyPropertyApiName": "reportId",
-          "linkTypeRid": "ri.HygieneScanReport.cleanup-task-in-report.DiskCleanupTask",
-          "objectTypeApiName": "HygieneScanReport",
+          "displayName": "endpoint",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FleetEndpoint.endpoint-cleanup-tasks.DiskCleanupTask",
+          "objectTypeApiName": "FleetEndpoint",
           "status": "ACTIVE"
         }
       ],
@@ -1006,7 +1088,7 @@
         "aliases": [],
         "apiName": "DiskCleanupTask",
         "datasources": [],
-        "description": "A whitelist-only cleanup operation targeting removable files, with dry-run and apply modes.",
+        "description": "A whitelist-scoped disk cleanup operation targeting removable caches and temporary files.",
         "displayName": "Disk Cleanup Task",
         "icon": {
           "color": "#2D72D2",
@@ -1014,7 +1096,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "taskId",
+        "primaryKey": "entityId",
         "properties": {
           "bytesFreed": {
             "dataType": {
@@ -1022,6 +1104,30 @@
             },
             "displayName": "BytesFreed",
             "rid": "ri.DiskCleanupTask.bytesFreed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DiskCleanupTask.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.DiskCleanupTask.completedAt",
             "status": {
               "type": "active"
             },
@@ -1040,6 +1146,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "dryRun": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DryRun",
+            "rid": "ri.DiskCleanupTask.dryRun",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1052,12 +1170,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executedAt": {
+          "entityId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ExecutedAt",
-            "rid": "ri.DiskCleanupTask.executedAt",
+            "displayName": "EntityId",
+            "rid": "ri.DiskCleanupTask.entityId",
             "status": {
               "type": "active"
             },
@@ -1076,18 +1194,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "filesRemoved": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FilesRemoved",
-            "rid": "ri.DiskCleanupTask.filesRemoved",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1100,24 +1206,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDryRun": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsDryRun",
-            "rid": "ri.DiskCleanupTask.isDryRun",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DiskCleanupTask.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReportId",
-            "rid": "ri.DiskCleanupTask.reportId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DiskCleanupTask.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1130,18 +1236,6 @@
             },
             "displayName": "TargetRoot",
             "rid": "ri.DiskCleanupTask.targetRoot",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "taskId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TaskId",
-            "rid": "ri.DiskCleanupTask.taskId",
             "status": {
               "type": "active"
             },
@@ -1175,14 +1269,14 @@
         },
         "rid": "ri.DiskCleanupTask",
         "status": "ACTIVE",
-        "titleProperty": "taskId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "FleetEndpoint": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1194,8 +1288,34 @@
           "apiName": "scanReports",
           "cardinality": "MANY",
           "displayName": "scanReports",
-          "linkTypeRid": "ri.FleetEndpoint.scan-report-for-endpoint.HygieneScanReport",
+          "linkTypeRid": "ri.FleetEndpoint.endpoint-scan-reports.HygieneScanReport",
           "objectTypeApiName": "HygieneScanReport",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "cleanupTasks",
+          "cardinality": "MANY",
+          "displayName": "cleanupTasks",
+          "linkTypeRid": "ri.FleetEndpoint.endpoint-cleanup-tasks.DiskCleanupTask",
+          "objectTypeApiName": "DiskCleanupTask",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.endpoint-care-hygiene-to-repository-anchor.FleetEndpoint",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.endpoint-care-hygiene-to-canonical-parent.FleetEndpoint",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1203,7 +1323,7 @@
         "aliases": [],
         "apiName": "FleetEndpoint",
         "datasources": [],
-        "description": "A managed endpoint machine in the enterprise fleet that runs the endpoint-care agent.",
+        "description": "A managed endpoint device registered in the fleet for hygiene monitoring and cleanup operations.",
         "displayName": "Fleet Endpoint",
         "icon": {
           "color": "#2D72D2",
@@ -1211,7 +1331,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "endpointId",
+        "primaryKey": "entityId",
         "properties": {
           "agentVersion": {
             "dataType": {
@@ -1219,6 +1339,18 @@
             },
             "displayName": "AgentVersion",
             "rid": "ri.FleetEndpoint.agentVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FleetEndpoint.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1249,12 +1381,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "endpointId": {
+          "enrolled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Enrolled",
+            "rid": "ri.FleetEndpoint.enrolled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EndpointId",
-            "rid": "ri.FleetEndpoint.endpointId",
+            "displayName": "EntityId",
+            "rid": "ri.FleetEndpoint.entityId",
             "status": {
               "type": "active"
             },
@@ -1297,24 +1441,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOnline": {
+          "lastSeen": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsOnline",
-            "rid": "ri.FleetEndpoint.isOnline",
+            "displayName": "LastSeen",
+            "rid": "ri.FleetEndpoint.lastSeen",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastSeenAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastSeenAt",
-            "rid": "ri.FleetEndpoint.lastSeenAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FleetEndpoint.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1327,6 +1471,18 @@
             },
             "displayName": "OsFamily",
             "rid": "ri.FleetEndpoint.osFamily",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FleetEndpoint.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1360,14 +1516,14 @@
         },
         "rid": "ri.FleetEndpoint",
         "status": "ACTIVE",
-        "titleProperty": "endpointId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "HygieneScanReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1379,24 +1535,16 @@
           "apiName": "endpoint",
           "cardinality": "ONE",
           "displayName": "endpoint",
-          "foreignKeyPropertyApiName": "endpointId",
-          "linkTypeRid": "ri.FleetEndpoint.scan-report-for-endpoint.HygieneScanReport",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FleetEndpoint.endpoint-scan-reports.HygieneScanReport",
           "objectTypeApiName": "FleetEndpoint",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "cleanupTasks",
-          "cardinality": "MANY",
-          "displayName": "cleanupTasks",
-          "linkTypeRid": "ri.HygieneScanReport.cleanup-task-in-report.DiskCleanupTask",
-          "objectTypeApiName": "DiskCleanupTask",
           "status": "ACTIVE"
         },
         {
           "apiName": "suspiciousProcesses",
           "cardinality": "MANY",
           "displayName": "suspiciousProcesses",
-          "linkTypeRid": "ri.HygieneScanReport.suspicious-process-in-report.SuspiciousProcess",
+          "linkTypeRid": "ri.HygieneScanReport.scan-suspicious-processes.SuspiciousProcess",
           "objectTypeApiName": "SuspiciousProcess",
           "status": "ACTIVE"
         },
@@ -1404,17 +1552,8 @@
           "apiName": "networkConnections",
           "cardinality": "MANY",
           "displayName": "networkConnections",
-          "linkTypeRid": "ri.HygieneScanReport.network-conn-in-report.NetworkConnection",
+          "linkTypeRid": "ri.HygieneScanReport.scan-network-connections.NetworkConnection",
           "objectTypeApiName": "NetworkConnection",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "matchedEntry",
-          "cardinality": "ONE",
-          "displayName": "matchedEntry",
-          "foreignKeyPropertyApiName": "entryId",
-          "linkTypeRid": "ri.MalwareDenylistEntry.malware-entry-matched-in-scan.HygieneScanReport",
-          "objectTypeApiName": "MalwareDenylistEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1422,7 +1561,7 @@
         "aliases": [],
         "apiName": "HygieneScanReport",
         "datasources": [],
-        "description": "A single JSON or HTML scan report produced by the endpoint-care scan command, covering disk, processes, network, and malware status.",
+        "description": "A point-in-time report capturing disk, process, network, and malware findings for an endpoint.",
         "displayName": "Hygiene Scan Report",
         "icon": {
           "color": "#2D72D2",
@@ -1430,8 +1569,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "reportId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HygieneScanReport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1468,24 +1619,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "endpointId": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EndpointId",
-            "rid": "ri.HygieneScanReport.endpointId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entryId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntryId",
-            "rid": "ri.HygieneScanReport.entryId",
+            "displayName": "EntityId",
+            "rid": "ri.HygieneScanReport.entityId",
             "status": {
               "type": "active"
             },
@@ -1498,18 +1637,6 @@
             },
             "displayName": "ExecutionMode",
             "rid": "ri.HygieneScanReport.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "generatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GeneratedAt",
-            "rid": "ri.HygieneScanReport.generatedAt",
             "status": {
               "type": "active"
             },
@@ -1564,6 +1691,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HygieneScanReport.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "processCount": {
             "dataType": {
               "type": "integer"
@@ -1576,12 +1715,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReportId",
-            "rid": "ri.HygieneScanReport.reportId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HygieneScanReport.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scanTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ScanTimestamp",
+            "rid": "ri.HygieneScanReport.scanTimestamp",
             "status": {
               "type": "active"
             },
@@ -1615,35 +1766,26 @@
         },
         "rid": "ri.HygieneScanReport",
         "status": "ACTIVE",
-        "titleProperty": "reportId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "MalwareDenylistEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [
-        {
-          "apiName": "matchedReports",
-          "cardinality": "MANY",
-          "displayName": "matchedReports",
-          "linkTypeRid": "ri.MalwareDenylistEntry.malware-entry-matched-in-scan.HygieneScanReport",
-          "objectTypeApiName": "HygieneScanReport",
-          "status": "ACTIVE"
-        }
-      ],
+      "linkTypes": [],
       "objectType": {
         "aliases": [],
         "apiName": "MalwareDenylistEntry",
         "datasources": [],
-        "description": "A SHA-256 hash entry in the bundled denylist used for malware detection.",
+        "description": "A known-bad file signature entry used for SHA-256 hash-based malware detection.",
         "displayName": "Malware Denylist Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1651,14 +1793,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entryId",
+        "primaryKey": "entityId",
         "properties": {
-          "addedAt": {
+          "active": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "AddedAt",
-            "rid": "ri.MalwareDenylistEntry.addedAt",
+            "displayName": "Active",
+            "rid": "ri.MalwareDenylistEntry.active",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MalwareDenylistEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1689,12 +1843,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entryId": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntryId",
-            "rid": "ri.MalwareDenylistEntry.entryId",
+            "displayName": "EntityId",
+            "rid": "ri.MalwareDenylistEntry.entityId",
             "status": {
               "type": "active"
             },
@@ -1713,6 +1867,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "firstSeen": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FirstSeen",
+            "rid": "ri.MalwareDenylistEntry.firstSeen",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1725,12 +1891,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isBundled": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsBundled",
-            "rid": "ri.MalwareDenylistEntry.isBundled",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MalwareDenylistEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MalwareDenylistEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1749,12 +1927,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "threatName": {
+          "source": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ThreatName",
-            "rid": "ri.MalwareDenylistEntry.threatName",
+            "displayName": "Source",
+            "rid": "ri.MalwareDenylistEntry.source",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "threatFamily": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ThreatFamily",
+            "rid": "ri.MalwareDenylistEntry.threatFamily",
             "status": {
               "type": "active"
             },
@@ -1788,14 +1978,14 @@
         },
         "rid": "ri.MalwareDenylistEntry",
         "status": "ACTIVE",
-        "titleProperty": "entryId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "NetworkConnection": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1804,12 +1994,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceReport",
+          "apiName": "scanReport",
           "cardinality": "ONE",
-          "displayName": "sourceReport",
-          "foreignKeyPropertyApiName": "reportId",
-          "linkTypeRid": "ri.HygieneScanReport.network-conn-in-report.NetworkConnection",
+          "displayName": "scanReport",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.HygieneScanReport.scan-network-connections.NetworkConnection",
           "objectTypeApiName": "HygieneScanReport",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "process",
+          "cardinality": "ONE",
+          "displayName": "process",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SuspiciousProcess.process-network-connections.NetworkConnection",
+          "objectTypeApiName": "SuspiciousProcess",
           "status": "ACTIVE"
         }
       ],
@@ -1817,7 +2016,7 @@
         "aliases": [],
         "apiName": "NetworkConnection",
         "datasources": [],
-        "description": "An active network connection observed during audit, including local and remote endpoints.",
+        "description": "An active network connection observed on an endpoint during audit or scan.",
         "displayName": "Network Connection",
         "icon": {
           "color": "#2D72D2",
@@ -1825,14 +2024,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "connId",
+        "primaryKey": "entityId",
         "properties": {
-          "connId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConnId",
-            "rid": "ri.NetworkConnection.connId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NetworkConnection.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1857,6 +2056,30 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.NetworkConnection.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.NetworkConnection.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "establishedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EstablishedAt",
+            "rid": "ri.NetworkConnection.establishedAt",
             "status": {
               "type": "active"
             },
@@ -1899,12 +2122,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ownerPid": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "OwnerPid",
-            "rid": "ri.NetworkConnection.ownerPid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NetworkConnection.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1947,12 +2170,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReportId",
-            "rid": "ri.NetworkConnection.reportId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NetworkConnection.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1986,14 +2209,14 @@
         },
         "rid": "ri.NetworkConnection",
         "status": "ACTIVE",
-        "titleProperty": "connId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SuspiciousProcess": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2002,12 +2225,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceReport",
+          "apiName": "scanReport",
           "cardinality": "ONE",
-          "displayName": "sourceReport",
-          "foreignKeyPropertyApiName": "reportId",
-          "linkTypeRid": "ri.HygieneScanReport.suspicious-process-in-report.SuspiciousProcess",
+          "displayName": "scanReport",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.HygieneScanReport.scan-suspicious-processes.SuspiciousProcess",
           "objectTypeApiName": "HygieneScanReport",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "networkConnections",
+          "cardinality": "MANY",
+          "displayName": "networkConnections",
+          "linkTypeRid": "ri.SuspiciousProcess.process-network-connections.NetworkConnection",
+          "objectTypeApiName": "NetworkConnection",
           "status": "ACTIVE"
         }
       ],
@@ -2015,7 +2246,7 @@
         "aliases": [],
         "apiName": "SuspiciousProcess",
         "datasources": [],
-        "description": "A running process flagged by v0 heuristics such as temp-path execution or miner tokens.",
+        "description": "A running process flagged by heuristic analysis as potentially malicious or anomalous.",
         "displayName": "Suspicious Process",
         "icon": {
           "color": "#2D72D2",
@@ -2023,26 +2254,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "processId",
+        "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.SuspiciousProcess.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SuspiciousProcess.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "detectedAt": {
+          "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "DetectedAt",
-            "rid": "ri.SuspiciousProcess.detectedAt",
+            "displayName": "CreatedAt",
+            "rid": "ri.SuspiciousProcess.createdAt",
             "status": {
               "type": "active"
             },
@@ -2061,12 +2292,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executablePath": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutablePath",
-            "rid": "ri.SuspiciousProcess.executablePath",
+            "displayName": "EntityId",
+            "rid": "ri.SuspiciousProcess.entityId",
             "status": {
               "type": "active"
             },
@@ -2085,6 +2316,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "flaggedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FlaggedAt",
+            "rid": "ri.SuspiciousProcess.flaggedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2097,12 +2340,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "heuristicFlags": {
+          "heuristicScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "HeuristicScore",
+            "rid": "ri.SuspiciousProcess.heuristicScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HeuristicFlags",
-            "rid": "ri.SuspiciousProcess.heuristicFlags",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SuspiciousProcess.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2121,18 +2376,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "processId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ProcessId",
-            "rid": "ri.SuspiciousProcess.processId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "processName": {
             "dataType": {
               "type": "string"
@@ -2145,12 +2388,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReportId",
-            "rid": "ri.SuspiciousProcess.reportId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SuspiciousProcess.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2184,57 +2427,179 @@
         },
         "rid": "ri.SuspiciousProcess",
         "status": "ACTIVE",
-        "titleProperty": "processId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "endpointCareHygieneGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "endpointCareHygieneGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.endpoint-care-hygiene-to-repository-anchor.FleetEndpoint",
+          "objectTypeApiName": "FleetEndpoint",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "endpointCareHygieneDomainItems",
+          "cardinality": "MANY",
+          "displayName": "endpointCareHygieneDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.endpoint-care-hygiene-to-canonical-parent.FleetEndpoint",
+          "objectTypeApiName": "FleetEndpoint",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiEndpointCare",
-    "description": "Ontology for local endpoint hygiene monitoring, disk cleanup, malware detection, and process/network auditing across consumer and enterprise fleets.",
+    "description": "Governed ontology for local endpoint hygiene, malware detection, disk cleanup, and fleet monitoring across macOS, Linux, and Windows.",
     "displayName": "Endpoint Care Hygiene Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-endpoint-care-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

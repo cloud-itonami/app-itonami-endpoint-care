@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-endpoint-care
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.endpointcarehygiene.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-endpoint-care")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 3602)
+    (:md/sha256 "c0bc477ca887839e2808c3bb4bd6706f0a43d5cb9797397c7e2aeb32440d96d0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/csf2-mapping.md")
+    (:md/role :doc)
+    (:md/bytes 3754)
+    (:md/sha256 "c41cf6bc96e20e0b095a9963691ec7b7c2c1e3667d1a8b6730b42fcf7165c427"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/packaging-linux.md")
+    (:md/role :doc)
+    (:md/bytes 2621)
+    (:md/sha256 "5a2857e8aa5556ea250680fe96df53a712639dcf702fed32562d012df32f9477"))
+
+)

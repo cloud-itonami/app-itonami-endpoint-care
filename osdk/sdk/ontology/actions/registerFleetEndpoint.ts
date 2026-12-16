@@ -14,7 +14,13 @@ export namespace registerFleetEndpoint {
     agentVersion: {
       displayName: 'AgentVersion';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,8 +35,14 @@ export namespace registerFleetEndpoint {
       nullable: false;
       type: 'boolean';
     };
-    endpointId: {
-      displayName: 'EndpointId';
+    enrolled: {
+      displayName: 'Enrolled';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,22 +65,28 @@ export namespace registerFleetEndpoint {
       nullable: false;
       type: 'string';
     };
-    isOnline: {
-      displayName: 'IsOnline';
+    lastSeen: {
+      displayName: 'LastSeen';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastSeenAt: {
-      displayName: 'LastSeenAt';
-      multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     osFamily: {
       displayName: 'OsFamily';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,16 +104,20 @@ export namespace registerFleetEndpoint {
   };
 
   /**
-   * Register a new endpoint machine into the managed fleet with its OS family and agent version.
+   * Enroll a new endpoint device into the managed fleet with OS family and agent version metadata.
    */
   export interface Params {
-    readonly agentVersion: ActionParam.PrimitiveType<'string'>;
+    readonly agentVersion?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly endpointId: ActionParam.PrimitiveType<'string'>;
+    readonly enrolled?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -103,11 +125,13 @@ export namespace registerFleetEndpoint {
 
     readonly hostname: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOnline?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastSeen: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly lastSeenAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly osFamily: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerFleetEndpoint {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new endpoint machine into the managed fleet with its OS family and agent version.
+     * Enroll a new endpoint device into the managed fleet with OS family and agent version metadata.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerFleetEndpoint.Params,
@@ -132,29 +156,32 @@ export namespace registerFleetEndpoint {
 }
 
 /**
- * Register a new endpoint machine into the managed fleet with its OS family and agent version.
+ * Enroll a new endpoint device into the managed fleet with OS family and agent version metadata.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} agentVersion
+ * @param {ActionParam.PrimitiveType<"string">} [agentVersion]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} endpointId
+ * @param {ActionParam.PrimitiveType<"boolean">} [enrolled]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} hostname
- * @param {ActionParam.PrimitiveType<"boolean">} [isOnline]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSeenAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastSeen
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} osFamily
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerFleetEndpoint extends ActionDefinition<registerFleetEndpoint.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerFleetEndpoint';
-    description: 'Register a new endpoint machine into the managed fleet with its OS family and agent version.';
+    description: 'Enroll a new endpoint device into the managed fleet with OS family and agent version metadata.';
     displayName: 'Register Fleet Endpoint';
     modifiedEntities: {
       FleetEndpoint: {

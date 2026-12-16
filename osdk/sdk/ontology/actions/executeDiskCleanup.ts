@@ -14,8 +14,20 @@ export namespace executeDiskCleanup {
     bytesFreed: {
       displayName: 'BytesFreed';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completedAt: {
+      displayName: 'CompletedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,17 +35,23 @@ export namespace executeDiskCleanup {
       nullable: false;
       type: 'timestamp';
     };
+    dryRun: {
+      displayName: 'DryRun';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    executedAt: {
-      displayName: 'ExecutedAt';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,38 +59,26 @@ export namespace executeDiskCleanup {
       nullable: false;
       type: 'string';
     };
-    filesRemoved: {
-      displayName: 'FilesRemoved';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isDryRun: {
-      displayName: 'IsDryRun';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
-    reportId: {
-      displayName: 'ReportId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
     targetRoot: {
       displayName: 'TargetRoot';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    taskId: {
-      displayName: 'TaskId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,30 +98,32 @@ export namespace executeDiskCleanup {
   };
 
   /**
-   * Initiate a whitelist-only cleanup task against a target root, defaulting to dry-run mode.
+   * Create and execute a whitelist-scoped disk cleanup task with dry-run or apply mode.
    */
   export interface Params {
-    readonly bytesFreed?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly bytesFreed: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly dryRun: ActionParam.PrimitiveType<'boolean'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly filesRemoved: ActionParam.PrimitiveType<'integer'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDryRun: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reportId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly targetRoot: ActionParam.PrimitiveType<'string'>;
-
-    readonly taskId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace executeDiskCleanup {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiate a whitelist-only cleanup task against a target root, defaulting to dry-run mode.
+     * Create and execute a whitelist-scoped disk cleanup task with dry-run or apply mode.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: executeDiskCleanup.Params,
@@ -140,30 +148,31 @@ export namespace executeDiskCleanup {
 }
 
 /**
- * Initiate a whitelist-only cleanup task against a target root, defaulting to dry-run mode.
+ * Create and execute a whitelist-scoped disk cleanup task with dry-run or apply mode.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [bytesFreed]
+ * @param {ActionParam.PrimitiveType<"integer">} bytesFreed
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} dryRun
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} [executedAt]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} filesRemoved
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isDryRun
- * @param {ActionParam.PrimitiveType<"string">} [reportId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} targetRoot
- * @param {ActionParam.PrimitiveType<"string">} taskId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface executeDiskCleanup extends ActionDefinition<executeDiskCleanup.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'executeDiskCleanup';
-    description: 'Initiate a whitelist-only cleanup task against a target root, defaulting to dry-run mode.';
+    description: 'Create and execute a whitelist-scoped disk cleanup task with dry-run or apply mode.';
     displayName: 'Execute Disk Cleanup';
     modifiedEntities: {
       DiskCleanupTask: {

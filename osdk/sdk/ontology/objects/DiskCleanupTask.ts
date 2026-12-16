@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HygieneScanReport } from './HygieneScanReport.js';
+import type { FleetEndpoint } from './FleetEndpoint.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,21 +18,22 @@ import type {
 export namespace DiskCleanupTask {
   export type PropertyKeys =
     | 'bytesFreed'
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
+    | 'dryRun'
     | 'egressPermitted'
-    | 'executedAt'
+    | 'entityId'
     | 'executionMode'
-    | 'filesRemoved'
     | 'governanceStatus'
-    | 'isDryRun'
-    | 'reportId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'targetRoot'
-    | 'taskId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceReport: $SingleLinkAccessor<HygieneScanReport>;
+    readonly endpoint: $SingleLinkAccessor<FleetEndpoint>;
   }
 
   export interface Props {
@@ -45,9 +46,27 @@ export namespace DiskCleanupTask {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DryRun'
+     */
+    readonly dryRun: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -57,9 +76,9 @@ export namespace DiskCleanupTask {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutedAt'
+     *   display name: 'EntityId'
      */
-    readonly executedAt: $PropType['timestamp'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,39 +88,27 @@ export namespace DiskCleanupTask {
     /**
      *   property status: active
      *
-     *   display name: 'FilesRemoved'
-     */
-    readonly filesRemoved: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsDryRun'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDryRun: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reportId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'TargetRoot'
      */
     readonly targetRoot: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TaskId'
-     */
-    readonly taskId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -135,16 +142,16 @@ export interface DiskCleanupTask extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DiskCleanupTask';
-  primaryKeyApiName: 'taskId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DiskCleanupTask.ObjectSet;
     props: DiskCleanupTask.Props;
     linksType: DiskCleanupTask.Links;
     strictProps: DiskCleanupTask.StrictProps;
-    requiredProps: 'taskId';
+    requiredProps: 'entityId';
     apiName: 'DiskCleanupTask';
-    description: 'A whitelist-only cleanup operation targeting removable files, with dry-run and apply modes.';
+    description: 'A whitelist-scoped disk cleanup operation targeting removable caches and temporary files.';
     displayName: 'Disk Cleanup Task';
     icon: {
       type: 'blueprint';
@@ -153,16 +160,16 @@ export interface DiskCleanupTask extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceReport: $ObjectMetadata.Link<HygieneScanReport, false>;
+      endpoint: $ObjectMetadata.Link<FleetEndpoint, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'taskId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -174,9 +181,27 @@ export interface DiskCleanupTask extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DryRun'
+       */
+      dryRun: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +211,9 @@ export interface DiskCleanupTask extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutedAt'
+       *   display name: 'EntityId'
        */
-      executedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +223,27 @@ export interface DiskCleanupTask extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FilesRemoved'
-       */
-      filesRemoved: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsDryRun'
+       *   display name: 'OntologyVerificationState'
        */
-      isDryRun: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportId'
+       *   display name: 'RepositoryAnchorId'
        */
-      reportId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'TargetRoot'
        */
       targetRoot: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TaskId'
-       */
-      taskId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +259,7 @@ export interface DiskCleanupTask extends $ObjectTypeDefinition {
     };
     rid: 'ri.DiskCleanupTask';
     status: 'ACTIVE';
-    titleProperty: 'taskId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +269,7 @@ export const DiskCleanupTask = {
   type: 'object',
   apiName: 'DiskCleanupTask',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'taskId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DiskCleanupTask',
