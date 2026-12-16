@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runHygieneScan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,16 +35,10 @@ export namespace runHygieneScan {
       nullable: false;
       type: 'boolean';
     };
-    endpointId: {
-      displayName: 'EndpointId';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    entryId: {
-      displayName: 'EntryId';
-      multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     executionMode: {
@@ -46,12 +46,6 @@ export namespace runHygieneScan {
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    generatedAt: {
-      displayName: 'GeneratedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -68,7 +62,7 @@ export namespace runHygieneScan {
     malwareStatus: {
       displayName: 'MalwareStatus';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     networkConnCount: {
@@ -77,17 +71,29 @@ export namespace runHygieneScan {
       nullable: true;
       type: 'integer';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     processCount: {
       displayName: 'ProcessCount';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
     };
-    reportId: {
-      displayName: 'ReportId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scanTimestamp: {
+      displayName: 'ScanTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -104,34 +110,36 @@ export namespace runHygieneScan {
   };
 
   /**
-   * Trigger a one-shot scan of disk, processes, network, and malware status, producing a new scan report.
+   * Initiate a one-shot hygiene scan covering disk, processes, network connections, and malware checks for an endpoint.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly diskUsedPercent: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly endpointId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly entryId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
-
-    readonly generatedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly htmlReportPath?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly malwareStatus: ActionParam.PrimitiveType<'string'>;
+    readonly malwareStatus?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly networkConnCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly processCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reportId: ActionParam.PrimitiveType<'string'>;
+    readonly processCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly scanTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,7 +149,7 @@ export namespace runHygieneScan {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Trigger a one-shot scan of disk, processes, network, and malware status, producing a new scan report.
+     * Initiate a one-shot hygiene scan covering disk, processes, network connections, and malware checks for an endpoint.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runHygieneScan.Params,
@@ -156,32 +164,33 @@ export namespace runHygieneScan {
 }
 
 /**
- * Trigger a one-shot scan of disk, processes, network, and malware status, producing a new scan report.
+ * Initiate a one-shot hygiene scan covering disk, processes, network connections, and malware checks for an endpoint.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"double">} diskUsedPercent
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [endpointId]
- * @param {ActionParam.PrimitiveType<"string">} [entryId]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} generatedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} [htmlReportPath]
- * @param {ActionParam.PrimitiveType<"string">} malwareStatus
+ * @param {ActionParam.PrimitiveType<"string">} [malwareStatus]
  * @param {ActionParam.PrimitiveType<"integer">} [networkConnCount]
- * @param {ActionParam.PrimitiveType<"integer">} [processCount]
- * @param {ActionParam.PrimitiveType<"string">} reportId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} processCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} scanTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runHygieneScan extends ActionDefinition<runHygieneScan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runHygieneScan';
-    description: 'Trigger a one-shot scan of disk, processes, network, and malware status, producing a new scan report.';
+    description: 'Initiate a one-shot hygiene scan covering disk, processes, network connections, and malware checks for an endpoint.';
     displayName: 'Run Hygiene Scan';
     modifiedEntities: {
       HygieneScanReport: {

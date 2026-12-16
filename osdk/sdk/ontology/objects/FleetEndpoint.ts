@@ -2,6 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { HygieneScanReport } from './HygieneScanReport.js';
+import type { DiskCleanupTask } from './DiskCleanupTask.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,19 +21,25 @@ import type {
 export namespace FleetEndpoint {
   export type PropertyKeys =
     | 'agentVersion'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'endpointId'
+    | 'enrolled'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'hostname'
-    | 'isOnline'
-    | 'lastSeenAt'
+    | 'lastSeen'
+    | 'ontologyVerificationState'
     | 'osFamily'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly cleanupTasks: DiskCleanupTask.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly scanReports: HygieneScanReport.ObjectSet;
   }
 
@@ -41,6 +50,12 @@ export namespace FleetEndpoint {
      *   display name: 'AgentVersion'
      */
     readonly agentVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +71,15 @@ export namespace FleetEndpoint {
     /**
      *   property status: active
      *
-     *   display name: 'EndpointId'
+     *   display name: 'Enrolled'
      */
-    readonly endpointId: $PropType['string'];
+    readonly enrolled: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,21 +101,27 @@ export namespace FleetEndpoint {
     /**
      *   property status: active
      *
-     *   display name: 'IsOnline'
+     *   display name: 'LastSeen'
      */
-    readonly isOnline: $PropType['boolean'] | undefined;
+    readonly lastSeen: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSeenAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastSeenAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'OsFamily'
      */
     readonly osFamily: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +155,16 @@ export interface FleetEndpoint extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'FleetEndpoint';
-  primaryKeyApiName: 'endpointId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: FleetEndpoint.ObjectSet;
     props: FleetEndpoint.Props;
     linksType: FleetEndpoint.Links;
     strictProps: FleetEndpoint.StrictProps;
-    requiredProps: 'endpointId';
+    requiredProps: 'entityId';
     apiName: 'FleetEndpoint';
-    description: 'A managed endpoint machine in the enterprise fleet that runs the endpoint-care agent.';
+    description: 'A managed endpoint device registered in the fleet for hygiene monitoring and cleanup operations.';
     displayName: 'Fleet Endpoint';
     icon: {
       type: 'blueprint';
@@ -146,16 +173,19 @@ export interface FleetEndpoint extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      cleanupTasks: $ObjectMetadata.Link<DiskCleanupTask, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       scanReports: $ObjectMetadata.Link<HygieneScanReport, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'endpointId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -164,6 +194,12 @@ export interface FleetEndpoint extends $ObjectTypeDefinition {
        *   display name: 'AgentVersion'
        */
       agentVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +215,15 @@ export interface FleetEndpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EndpointId'
+       *   display name: 'Enrolled'
        */
-      endpointId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      enrolled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +245,27 @@ export interface FleetEndpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOnline'
+       *   display name: 'LastSeen'
        */
-      isOnline: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastSeen: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSeenAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastSeenAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'OsFamily'
        */
       osFamily: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +281,7 @@ export interface FleetEndpoint extends $ObjectTypeDefinition {
     };
     rid: 'ri.FleetEndpoint';
     status: 'ACTIVE';
-    titleProperty: 'endpointId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +291,7 @@ export const FleetEndpoint = {
   type: 'object',
   apiName: 'FleetEndpoint',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'endpointId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.FleetEndpoint',

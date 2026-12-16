@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { HygieneScanReport } from './HygieneScanReport.js';
+import type { SuspiciousProcess } from './SuspiciousProcess.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +18,34 @@ import type {
 
 export namespace NetworkConnection {
   export type PropertyKeys =
-    | 'connId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
+    | 'establishedAt'
     | 'executionMode'
     | 'governanceStatus'
     | 'localPort'
-    | 'ownerPid'
+    | 'ontologyVerificationState'
     | 'protocol'
     | 'remoteAddress'
     | 'remotePort'
-    | 'reportId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceReport: $SingleLinkAccessor<HygieneScanReport>;
+    readonly process: $SingleLinkAccessor<SuspiciousProcess>;
+    readonly scanReport: $SingleLinkAccessor<HygieneScanReport>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConnId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly connId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,6 +58,18 @@ export namespace NetworkConnection {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EstablishedAt'
+     */
+    readonly establishedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +91,9 @@ export namespace NetworkConnection {
     /**
      *   property status: active
      *
-     *   display name: 'OwnerPid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ownerPid: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +115,9 @@ export namespace NetworkConnection {
     /**
      *   property status: active
      *
-     *   display name: 'ReportId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reportId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +151,16 @@ export interface NetworkConnection extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'NetworkConnection';
-  primaryKeyApiName: 'connId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: NetworkConnection.ObjectSet;
     props: NetworkConnection.Props;
     linksType: NetworkConnection.Links;
     strictProps: NetworkConnection.StrictProps;
-    requiredProps: 'connId';
+    requiredProps: 'entityId';
     apiName: 'NetworkConnection';
-    description: 'An active network connection observed during audit, including local and remote endpoints.';
+    description: 'An active network connection observed on an endpoint during audit or scan.';
     displayName: 'Network Connection';
     icon: {
       type: 'blueprint';
@@ -153,24 +169,25 @@ export interface NetworkConnection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceReport: $ObjectMetadata.Link<HygieneScanReport, false>;
+      process: $ObjectMetadata.Link<SuspiciousProcess, false>;
+      scanReport: $ObjectMetadata.Link<HygieneScanReport, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'connId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConnId'
+       *   display name: 'CanonicalTargetId'
        */
-      connId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,6 +200,18 @@ export interface NetworkConnection extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EstablishedAt'
+       */
+      establishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +233,9 @@ export interface NetworkConnection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OwnerPid'
+       *   display name: 'OntologyVerificationState'
        */
-      ownerPid: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +257,9 @@ export interface NetworkConnection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReportId'
+       *   display name: 'RepositoryAnchorId'
        */
-      reportId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +275,7 @@ export interface NetworkConnection extends $ObjectTypeDefinition {
     };
     rid: 'ri.NetworkConnection';
     status: 'ACTIVE';
-    titleProperty: 'connId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +285,7 @@ export const NetworkConnection = {
   type: 'object',
   apiName: 'NetworkConnection',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'connId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.NetworkConnection',

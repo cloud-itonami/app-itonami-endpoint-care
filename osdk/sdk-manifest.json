@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-endpoint-care-v1",
   "ontologyApiName": "cloudItonamiAppItonamiEndpointCare",
-  "ontologySha256": "f387b4a6b7dd2e96c1b4d302070ed525aa384355bfb86e84cc8b4ff0f1b9e696",
-  "ontologyMetadataSha256": "0aa4825d1f9d0cfb88146ac713f08dd2fd78665c530e7971a3b9884c979934bb",
-  "sdkTreeSha256": "c28eb9c53faa9b42bcb16f67ce43e43a53e54b3fe356d711e714dcb45a97b5ca",
-  "fileCount": 19,
+  "ontologySha256": "8b42fe31851850a6b4c4685d32fd752399199bae6ced90a4be096c99aa94e5b9",
+  "ontologyMetadataSha256": "8db534a8da2897da8468468ce219f84d31ead43168b58dd834d2ffff4dc2dcb3",
+  "sdkTreeSha256": "95fe6930d89ca9724d139efb640040565547d865270aa4c152423343ea36e6cf",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "3b641f4b3a1474aa31a38f3e7084575f0a1ee462014db1371e6e7772a31f252c"
+      "sha256": "ad3fc150eb0408937ef07563215239368472be5d746fe7e853f91c43aaaf92d1"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/executeDiskCleanup.ts",
-      "sha256": "0fd2c2e238ca034d277106b12c7a0a396a5e063c2ce2ea6e7ab9382a11f27cc1"
+      "sha256": "520e9a7ef527e634b5e5b32d8e50b13f64ea3c9b24f79660e4bfa98ddf470296"
     },
     {
       "path": "sdk/ontology/actions/flagSuspiciousProcess.ts",
-      "sha256": "351be6c521461f1b92e1faed321e74cd17707cf740139105c86c08131ee33ea6"
+      "sha256": "3b34172343e6e318ee92454198fc54e6e54135ade26db45e870ba403c2f05386"
     },
     {
       "path": "sdk/ontology/actions/registerFleetEndpoint.ts",
-      "sha256": "a3b09e4b72e25d141dfba42e035471423aaee94217643d07cba440f7eaec3b5d"
+      "sha256": "1104eb4d9bf993fa19d3db4c3be0aac0e872975470b558a180016a3ea6e4935d"
     },
     {
       "path": "sdk/ontology/actions/runHygieneScan.ts",
-      "sha256": "93ecd9f28db3d0682dd4c3f455d4271df4fa047131244be82ed296bf8e43e135"
+      "sha256": "45c0b3957786e1a61062d028b81bef383672592f52fd2e3ee1b94bb0fc2244cf"
     },
     {
       "path": "sdk/ontology/actions/updateDenylistEntry.ts",
-      "sha256": "821836ef55fc7659cf217002f1fd5b97dfce14a61b0981fe75a5c2066f6e5cd7"
+      "sha256": "98244d631b7df4b4b128f4b04e7188f33b085bda6811a3b60fd12e2a2cf4bcf1"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "ead3e4ac4d3547c872121300aa27172fa577b4ee6349bbf1e46a7d5a60a8aaf8"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "9c21625d397c9edc9a9a8ebdf5ee0c057390e734718d387f6b48796baab37283"
+      "sha256": "92d53bd1892e9b7c7b479356a8674eba9188033059e600de583e721dbc6de947"
     },
     {
       "path": "sdk/ontology/objects/DiskCleanupTask.ts",
-      "sha256": "7a67f836b7dcd0cccdec1b207641e2b44d086c7acd054977cd95e5563187dfa3"
+      "sha256": "53635665500c339059049dfe017b734ae53df09fc86592859605db28f42d4976"
     },
     {
       "path": "sdk/ontology/objects/FleetEndpoint.ts",
-      "sha256": "c38117d75fa7273aa04565c41018e19c7921d52447e921828a99302662af0939"
+      "sha256": "33ce193295da8c4d139ef1f3aa79884fc3acfd7ccc0b8fa795479cc8e4bdc8bb"
     },
     {
       "path": "sdk/ontology/objects/HygieneScanReport.ts",
-      "sha256": "c56a25abb85e0131ac7a08f99e63ea7978592ff9d723acc6eb36751ad6ecfbb3"
+      "sha256": "1349757ff9201645b7938df0582c88afce93d64b8aa5e1c62c2bafecf745120d"
     },
     {
       "path": "sdk/ontology/objects/MalwareDenylistEntry.ts",
-      "sha256": "11dd7e6556e63ff95bdd7faa007a6c11e1516201e30b3dba702dbc46cf07a72b"
+      "sha256": "dffe322cc2d6c3c7ae2ac14be8893de9051535c18be142681a142dc18de60e4d"
     },
     {
       "path": "sdk/ontology/objects/NetworkConnection.ts",
-      "sha256": "80e0e3841dfd769516ffd273a1aa1dbf8372abcfb8a242dd9968f6eda6306a62"
+      "sha256": "e7a462dc2f7d733c51ea960e63f592e54ae1ec4b50e1b5a55d0533f04754e35a"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "7ad62242633d503cea8be71a9184974f5ca152e14bc29401047b2c7ea8f9c518"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "e260d666304b63c37ae85a2f845989e6e1a1ef66894ae97c0abacce86f13ced1"
     },
     {
       "path": "sdk/ontology/objects/SuspiciousProcess.ts",
-      "sha256": "4e533efc003e4bd2bcbbca5e7a290eb6ff54220c7bbb73fa8a2e394764442e2d"
+      "sha256": "7f54c82a5fa6e57d610d95032448f759ae763471e947a613f376c7c048cf5b3f"
     },
     {
       "path": "sdk/ontology/queries.ts",

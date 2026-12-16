@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace flagSuspiciousProcess {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    detectedAt: {
-      displayName: 'DetectedAt';
-      multiplicity: false;
-      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -29,8 +29,8 @@ export namespace flagSuspiciousProcess {
       nullable: false;
       type: 'boolean';
     };
-    executablePath: {
-      displayName: 'ExecutablePath';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,14 +41,26 @@ export namespace flagSuspiciousProcess {
       nullable: false;
       type: 'string';
     };
+    flaggedAt: {
+      displayName: 'FlaggedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    heuristicFlags: {
-      displayName: 'HeuristicFlags';
+    heuristicScore: {
+      displayName: 'HeuristicScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -59,20 +71,14 @@ export namespace flagSuspiciousProcess {
       nullable: false;
       type: 'integer';
     };
-    processId: {
-      displayName: 'ProcessId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     processName: {
       displayName: 'ProcessName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    reportId: {
-      displayName: 'ReportId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,30 +98,32 @@ export namespace flagSuspiciousProcess {
   };
 
   /**
-   * Record a process as suspicious based on heuristic flags such as temp-path execution or miner tokens.
+   * Record a process flagged by heuristic analysis with confidence score and egress posture.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly detectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executablePath: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly flaggedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly heuristicFlags?: ActionParam.PrimitiveType<'string'> | null;
+    readonly heuristicScore: ActionParam.PrimitiveType<'double'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly pid: ActionParam.PrimitiveType<'integer'>;
 
-    readonly processId: ActionParam.PrimitiveType<'string'>;
-
     readonly processName: ActionParam.PrimitiveType<'string'>;
 
-    readonly reportId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace flagSuspiciousProcess {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a process as suspicious based on heuristic flags such as temp-path execution or miner tokens.
+     * Record a process flagged by heuristic analysis with confidence score and egress posture.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: flagSuspiciousProcess.Params,
@@ -140,30 +148,31 @@ export namespace flagSuspiciousProcess {
 }
 
 /**
- * Record a process as suspicious based on heuristic flags such as temp-path execution or miner tokens.
+ * Record a process flagged by heuristic analysis with confidence score and egress posture.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [detectedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} executablePath
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [flaggedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [heuristicFlags]
+ * @param {ActionParam.PrimitiveType<"double">} heuristicScore
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} pid
- * @param {ActionParam.PrimitiveType<"string">} processId
  * @param {ActionParam.PrimitiveType<"string">} processName
- * @param {ActionParam.PrimitiveType<"string">} [reportId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface flagSuspiciousProcess extends ActionDefinition<flagSuspiciousProcess.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'flagSuspiciousProcess';
-    description: 'Record a process as suspicious based on heuristic flags such as temp-path execution or miner tokens.';
+    description: 'Record a process flagged by heuristic analysis with confidence score and egress posture.';
     displayName: 'Flag Suspicious Process';
     modifiedEntities: {
       SuspiciousProcess: {

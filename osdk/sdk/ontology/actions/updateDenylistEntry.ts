@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateDenylistEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    addedAt: {
-      displayName: 'AddedAt';
+    active: {
+      displayName: 'Active';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,8 +35,8 @@ export namespace updateDenylistEntry {
       nullable: false;
       type: 'boolean';
     };
-    entryId: {
-      displayName: 'EntryId';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,17 +47,29 @@ export namespace updateDenylistEntry {
       nullable: false;
       type: 'string';
     };
+    firstSeen: {
+      displayName: 'FirstSeen';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isBundled: {
-      displayName: 'IsBundled';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     sha256Hash: {
       displayName: 'Sha256Hash';
@@ -59,8 +77,14 @@ export namespace updateDenylistEntry {
       nullable: false;
       type: 'string';
     };
-    threatName: {
-      displayName: 'ThreatName';
+    source: {
+      displayName: 'Source';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    threatFamily: {
+      displayName: 'ThreatFamily';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,26 +104,34 @@ export namespace updateDenylistEntry {
   };
 
   /**
-   * Add or update a SHA-256 hash entry in the malware denylist with threat classification.
+   * Add, activate, or deactivate a malware denylist entry by SHA-256 hash.
    */
   export interface Params {
-    readonly addedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly active?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entryId: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly firstSeen?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isBundled: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sha256Hash: ActionParam.PrimitiveType<'string'>;
 
-    readonly threatName: ActionParam.PrimitiveType<'string'>;
+    readonly source: ActionParam.PrimitiveType<'string'>;
+
+    readonly threatFamily: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace updateDenylistEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Add or update a SHA-256 hash entry in the malware denylist with threat classification.
+     * Add, activate, or deactivate a malware denylist entry by SHA-256 hash.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateDenylistEntry.Params,
@@ -124,28 +156,32 @@ export namespace updateDenylistEntry {
 }
 
 /**
- * Add or update a SHA-256 hash entry in the malware denylist with threat classification.
+ * Add, activate, or deactivate a malware denylist entry by SHA-256 hash.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [addedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [active]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entryId
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [firstSeen]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isBundled
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sha256Hash
- * @param {ActionParam.PrimitiveType<"string">} threatName
+ * @param {ActionParam.PrimitiveType<"string">} source
+ * @param {ActionParam.PrimitiveType<"string">} threatFamily
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface updateDenylistEntry extends ActionDefinition<updateDenylistEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateDenylistEntry';
-    description: 'Add or update a SHA-256 hash entry in the malware denylist with threat classification.';
+    description: 'Add, activate, or deactivate a malware denylist entry by SHA-256 hash.';
     displayName: 'Update Denylist Entry';
     modifiedEntities: {
       MalwareDenylistEntry: {

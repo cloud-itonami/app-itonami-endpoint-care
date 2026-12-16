@@ -13,9 +13,11 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   DiskCleanupTask,
   FleetEndpoint,
+  RepositoryAnchor,
   HygieneScanReport,
   MalwareDenylistEntry,
   NetworkConnection,
+  SekaiShushuDomain,
   SuspiciousProcess,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
